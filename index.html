@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>八字擇日曆</title>
+<!-- 字型：沒網路時自動退回系統字體 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>八字擇日曆</h1>
+      <p>根據你的四柱八字，看哪些日子對你有利、哪些日子宜謹慎</p>
+    </div>
+    <div class="toolbar">
+      <span class="tb-label">目前排盤</span>
+      <select id="profSel"></select>
+      <button id="addProf">＋ 換人排盤</button>
+      <button id="delProf">刪除此人</button>
+    </div>
+  </header>
+
+  <!-- ===== 出生資料 ===== -->
+  <section id="setup" class="card hidden">
+    <h2>出生資料</h2>
+    <div class="formgrid">
+      <div>
+        <label>出生日期 *</label>
+        <input type="date" id="f-date">
+        <label>出生時間</label>
+        <input type="time" id="f-time">
+        <div class="checkline"><input type="checkbox" id="f-notime"><span>我不知道出生時間（時辰不詳）</span></div>
+        <label>性別（排大運用）*</label>
+        <div class="radioline">
+          <label><input type="radio" name="f-g" value="M">男</label>
+          <label><input type="radio" name="f-g" value="F">女</label>
+        </div>
+      </div>
+      <div>
+        <label>出生地時區</label>
+        <select id="f-tz"></select>
+        <div class="hint">台灣＝UTC+8（台北時間），使用預設值即可。</div>
+        <div class="checkline"><input type="checkbox" id="f-latezi" checked>
+          <span>晚子時（23:00–24:00）算隔日（傳統換日法）</span></div>
+      </div>
+    </div>
+    <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="primary" id="f-save">儲存並排盤</button>
+      <button id="f-clear">清空重填</button>
+      <button id="f-cancel" class="hidden">取消</button>
+    </div>
+  </section>
+
+  <!-- ===== 主畫面 ===== -->
+  <div id="app" class="hidden">
+    <div class="overview">
+      <section class="card" id="chartCard"></section>
+      <section class="card" id="luckCard"></section>
+      <section class="card" id="remedyCard"></section>
+    </div>
+
+    <div class="main">
+    <section class="card calcard">
+      <div class="cal-who">
+        <span class="tb-label">正在看</span>
+        <select id="calProf"></select>
+        <span id="calDm"></span>
+      </div>
+      <div class="cal-head">
+        <span class="seg"><button id="vDay" class="on">流日</button><button id="vMonth">流月</button><button id="vYear">流年</button><button id="vPick">擇工作日</button></span>
+        <button id="prevM">‹</button>
+        <span class="title" id="calTitle"></span>
+        <button id="nextM">›</button>
+        <button id="todayBtn">今天</button>
+        <span class="spacer"></span>
+        <span class="gzy" id="calGzy"></span>
+      </div>
+      <div class="bw" id="bestWorst"></div>
+      <div class="legend" id="legend"></div>
+      <div class="grid" id="calGrid"></div>
+      <div id="pickArea" class="hidden"></div>
+    </section>
+
+    <section class="card" id="detail"></section>
+    </div>
+
+    <footer>
+      評分方式（簡化）：流日模式以流日、流月（半值）干支五行對照你的喜用神，並計算與你四柱之間的
+      沖、合、三合、三會、刑、破、害等關係；流月、流年模式以同一套規則（全值）評整個節氣月、整個干支年。
+      主題標記依講義的財旺／官旺／轉職／破財／保健規則。
+      八字流派眾多，結果僅供參考。詳見 README.md。
+      &nbsp;·&nbsp; <a href="#" id="editBtn">修改出生資料</a>
+      &nbsp;·&nbsp; <a href="#" id="exportBtn">匯出規則表（Excel）</a>
+    </footer>
+  </div>
+</div>
+
+<!-- 規則表 → 計算流程 → 畫面（順序不可調換） -->
+<script src="rules.js"></script>
+<script src="logic.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

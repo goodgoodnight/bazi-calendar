@@ -1,0 +1,284 @@
+:root{
+  --sans:"Noto Sans TC","Microsoft JhengHei UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  --serif:"Noto Serif TC","Source Han Serif TC","Songti TC",var(--sans);
+  --bg:#f6f3ed; --card:#fffdf9; --sunk:#f3efe7; --ink:#221d17; --muted:#6b6357; --line:#e4ddd0;
+  --accent:#a8352a; --accent-soft:#f6e4df;
+  /* 五行：木 火 土 金 水（金用冷灰藍，與土的赭黃分開） */
+  --e0:#2f7a3f; --e1:#c0392b; --e2:#a0661c; --e3:#5f6b7a; --e4:#1f5fa8;
+  /* 吉凶：大吉 吉 平 凶 大凶 */
+  --r0bg:#cfe9d6; --r0tx:#145c2e; --r1bg:#eaf4e4; --r1tx:#3f7a2c;
+  --r2bg:#f1ede5; --r2tx:#6b6357; --r3bg:#fbe6d3; --r3tx:#a3530f;
+  --r4bg:#f6cfc8; --r4tx:#a1241a;
+  --shadow:0 1px 2px rgba(60,40,20,.04),0 4px 14px rgba(60,40,20,.05);
+}
+/* 固定淺色：不跟系統深色模式切換，也請瀏覽器不要自動反轉成深色 */
+:root{color-scheme:only light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 20px 56px}
+.hidden{display:none!important}
+
+/* 標題列 */
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;
+  flex-wrap:wrap;margin:6px 0 22px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+header h1{font-family:var(--serif);font-size:30px;font-weight:700;margin:0;letter-spacing:3px;color:var(--accent)}
+header p{margin:2px 0 0;color:var(--muted);font-size:14.5px}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tb-label{color:var(--muted);font-size:14px}
+body:has(#app.hidden) header .toolbar{display:none}
+
+/* 卡片 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:20px 22px;margin-bottom:20px;box-shadow:var(--shadow)}
+h2{font-family:var(--serif);font-size:19px;font-weight:700;margin:0 0 14px;letter-spacing:1px}
+
+/* 版面：命盤｜大運，補運整列，下方月曆｜詳情 */
+.overview{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;margin-bottom:20px}
+.overview .card{margin:0}
+#remedyCard{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+#remedyCard>h2,#remedyCard>.note,#remedyCard>.hint{grid-column:1/-1;margin:0}
+#remedyCard>h2{margin-bottom:2px}
+#remedyCard .adv{border-top:none;background:var(--sunk);border-radius:12px;padding:10px 14px}
+.main{display:flex;gap:20px;align-items:flex-start;margin-bottom:20px}
+.main>.card{margin:0}
+.calcard{flex:1 1 0;min-width:0}
+#detail{flex:0 0 380px;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto}
+@media (max-width:1080px){
+  .overview{grid-template-columns:minmax(0,1fr)}
+  .main{flex-direction:column;align-items:stretch}
+  .calcard{flex:none}
+  #detail{flex:none;position:static;max-height:none}
+}
+@media (max-width:560px){
+  #remedyCard{grid-template-columns:minmax(0,1fr)}
+}
+
+/* 表單 */
+label{display:block;font-size:14px;color:var(--muted);margin:14px 0 4px}
+input[type=date],input[type=time],select{
+  font:inherit;font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;
+  background:var(--sunk);color:var(--ink);min-width:180px}
+select:focus,input:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.checkline{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:15px}
+.checkline input{accent-color:var(--accent)}
+.radioline{display:flex;gap:18px;font-size:15px;margin-top:2px}
+.radioline label{display:flex;align-items:center;gap:6px;margin:0;font-size:15px;color:var(--ink)}
+.radioline input{accent-color:var(--accent)}
+button{font:inherit;font-size:15px;cursor:pointer;border:1px solid var(--line);border-radius:9px;
+  background:var(--card);color:var(--ink);padding:6px 14px;transition:background .15s,border-color .15s}
+button:hover{background:var(--sunk);border-color:var(--muted)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+button.primary:hover{filter:brightness(1.08);background:var(--accent)}
+.formgrid{display:flex;flex-wrap:wrap;gap:0 32px}
+.hint{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.65}
+
+/* 命盤卡片 */
+.pillars{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 16px}
+.pillar{flex:1;min-width:96px;text-align:center;border:1px solid var(--line);
+  border-radius:14px;padding:12px 6px 10px;background:var(--sunk)}
+.pillar .pt{font-size:13px;color:var(--muted);margin-bottom:6px;letter-spacing:2px}
+.pillar .ch{font-family:var(--serif);font-size:36px;line-height:1.2;font-weight:700}
+.pillar .sub{font-size:13px;color:var(--muted)}
+.dm-tag{display:inline-block;font-size:12px;background:var(--accent);
+  color:#fff;border-radius:6px;padding:0 8px;margin-top:4px;font-weight:500}
+.e0{color:var(--e0)} .e1{color:var(--e1)} .e2{color:var(--e2)} .e3{color:var(--e3)} .e4{color:var(--e4)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{font-size:14px;border-radius:999px;padding:2px 12px;border:1px solid var(--line);background:var(--sunk);font-weight:500}
+.chip.mode{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:700}
+.meter{height:10px;border-radius:6px;background:var(--r4bg);position:relative;overflow:hidden;margin:8px 0 2px}
+.meter>i{display:block;height:100%;background:var(--r0tx);border-radius:6px}
+.meter>b{position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.5}
+.calc{margin-top:12px}
+.calc summary{cursor:pointer;font-size:14px;color:var(--muted)}
+.calc summary:hover{color:var(--accent)}
+.calc table{border-collapse:collapse;font-size:14px;margin-top:6px}
+.calc td,.calc th{padding:4px 14px 4px 0;border-bottom:1px dashed var(--line);text-align:left}
+.calc td.r{text-align:right}
+.whybox table{width:100%}
+.bars{margin-top:12px}
+.bar-row{display:flex;align-items:center;gap:10px;font-size:14px;margin:4px 0}
+.bar-row .bl{width:64px;color:var(--muted)}
+.bar-out{flex:1;height:10px;background:var(--sunk);border-radius:5px;overflow:hidden}
+.bar-out>i{display:block;height:100%;border-radius:5px}
+
+/* 大運 */
+.luckrow{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.luck{border:1px solid var(--line);border-radius:10px;padding:6px 8px;text-align:center;
+  font-size:12.5px;color:var(--muted);background:var(--sunk);min-width:62px;line-height:1.5}
+.luck b{display:block;font-family:var(--serif);font-size:18px;color:var(--ink)}
+.luck .q{font-size:12.5px;font-weight:500}
+.luck.cur{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);background:var(--card)}
+.luck .q.good{color:var(--r0tx)} .luck .q.bad{color:var(--r4tx)}
+.note{font-size:14.5px;background:var(--sunk);border-left:3px solid var(--accent);
+  border-radius:8px;padding:8px 12px;margin:10px 0}
+.note.warn{border-left-color:var(--r4tx);background:var(--r4bg)}
+
+/* 開運建議 */
+.adv{font-size:14.5px;border-top:1px dashed var(--line);padding:10px 0}
+.adv:first-of-type{border-top:none}
+.adv b.el{font-family:var(--serif);font-size:17px}
+.adv .row{margin:2px 0;color:var(--muted)}
+.adv .row b{color:var(--ink);font-weight:500}
+
+/* 正在看誰：月曆上方的換人選單、詳情上方的標示 */
+.cal-who{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin:-4px 0 14px;
+  padding:8px 12px;background:var(--accent-soft);border-radius:10px;font-size:15px}
+.cal-who select{min-width:0;max-width:100%;background:var(--card);font-weight:700}
+.who-tag{font-size:13.5px;color:var(--muted);padding-bottom:8px;margin-bottom:10px;border-bottom:1px dashed var(--line)}
+
+/* 月曆 */
+.cal-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.cal-head .title{font-family:var(--serif);font-size:21px;font-weight:700;min-width:130px;text-align:center}
+.cal-head .gzy{font-size:14px;color:var(--muted)}
+#prevM,#nextM{padding:4px 12px;font-size:18px;line-height:1.3}
+.spacer{flex:1}
+.bw{font-size:14px;color:var(--muted);margin:2px 0 4px}
+.bw b{font-weight:700}
+.legend{font-size:13px;color:var(--muted);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow{font-size:13px;color:var(--muted);text-align:center;padding:2px 0;font-weight:500}
+.cell{border:1px solid var(--line);border-radius:11px;padding:6px 8px;min-height:88px;
+  cursor:pointer;background:var(--card);transition:transform .08s,box-shadow .15s;line-height:1.5}
+.cell:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.cell .dn{font-weight:700;font-size:16px}
+.cell .gz{font-family:var(--serif);font-size:13.5px;color:var(--muted);font-weight:500}
+.cell .term{font-size:12px;color:var(--accent);font-weight:500}
+.cell .mk{font-size:12px;letter-spacing:1px}
+.pill{display:inline-block;font-size:12.5px;border-radius:6px;padding:0 7px;margin-top:3px;font-weight:700;white-space:nowrap}
+.b0{background:var(--r0bg);border-color:transparent} .b0 .pill,.p0{background:var(--r0tx);color:var(--card)}
+.b1{background:var(--r1bg);border-color:transparent} .b1 .pill,.p1{background:var(--r1bg);color:var(--r1tx)}
+.b2{background:var(--card)} .b2 .pill,.p2{background:var(--r2bg);color:var(--r2tx)}
+.b3{background:var(--r3bg);border-color:transparent} .b3 .pill,.p3{background:var(--r3bg);color:var(--r3tx)}
+.b4{background:var(--r4bg);border-color:transparent} .b4 .pill,.p4{background:var(--r4tx);color:var(--card)}
+.b1 .pill,.b3 .pill{background:var(--card)}
+.cell.today{outline:2px solid var(--accent);outline-offset:-2px}
+.cell.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.cell.dim{opacity:0;pointer-events:none}
+.seg{display:inline-flex;background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:2px;margin-right:6px}
+.seg button{border:none;border-radius:8px;padding:4px 14px;background:transparent;color:var(--muted)}
+.seg button:hover{background:transparent;color:var(--ink)}
+.seg button.on{background:var(--card);color:var(--accent);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.grid.mgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cell .rg{font-size:13px;color:var(--muted)}
+.cell .mz{font-family:var(--serif);font-size:17px;font-weight:700}
+.linkbtn{margin-top:12px}
+
+/* 當日詳情 */
+.d-head{display:flex;align-items:baseline;gap:10px 12px;flex-wrap:wrap}
+.d-head .date{font-family:var(--serif);font-size:19px;font-weight:700}
+.badge{display:inline-block;font-size:15px;font-weight:700;border-radius:9px;padding:2px 12px}
+.gzline{color:var(--muted);font-size:14.5px;margin-top:6px}
+.markline{font-size:14.5px;padding:7px 12px;border-left:3px solid var(--accent);
+  background:var(--sunk);border-radius:8px;margin:8px 0}
+.markline .xl{display:block;padding-left:1.2em;margin-top:2px}
+ul.reasons{margin:12px 0 0;padding:0;list-style:none}
+ul.reasons li{padding:6px 0;border-top:1px dashed var(--line);font-size:15px;
+  display:flex;justify-content:space-between;gap:12px}
+ul.reasons li:first-child{border-top:none}
+.val{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pos{color:var(--r0tx)} .neg{color:var(--r4tx)} .zero{color:var(--muted)}
+a{color:var(--accent)}
+footer{color:var(--muted);font-size:13.5px;margin-top:8px;line-height:1.8}
+footer a{color:var(--accent)}
+@media (max-width:560px){
+  .wrap{padding:16px 12px 40px}
+  header h1{font-size:25px}
+  .card{padding:16px 14px}
+  .cell{min-height:66px;padding:4px 5px}
+  .cell .gz{display:none}
+  .pillars{flex-wrap:nowrap;gap:6px}
+  .pillar{min-width:0}
+  .pillar .ch{font-size:28px}
+  .grid{gap:4px}
+  .pill{font-size:11.5px;padding:0 4px}
+  .grid.mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* 擇工作日 */
+#pickArea h3{font-family:var(--serif);font-size:17px;margin:20px 0 8px}
+.tblwrap{overflow-x:auto}
+.picktbl{border-collapse:collapse;width:100%;font-size:14.5px}
+.picktbl th{text-align:left;font-size:13.5px;color:var(--muted);font-weight:700;padding:5px 10px 5px 0;border-bottom:1px solid var(--line)}
+.picktbl td{padding:7px 10px 7px 0;border-bottom:1px dashed var(--line);vertical-align:top}
+.picktbl td .pill{margin-top:0}
+.picktbl a,.pickline a{color:var(--accent);text-decoration:none;white-space:nowrap}
+.picktbl a:hover,.pickline a:hover{text-decoration:underline}
+.pickline{font-size:15px}
+.modeseg{margin-bottom:12px}
+#pickArea h3 .hint{font-family:var(--sans);font-weight:400;font-size:13px}
+
+/* 日期按鈕 */
+.chips-in{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
+a.dchip{display:inline-block;font-size:14.5px;font-weight:700;color:var(--accent);text-decoration:none;
+  border:1px solid var(--line);background:var(--card);border-radius:8px;padding:1px 9px;white-space:nowrap}
+a.dchip small{font-size:12px;font-weight:400;color:var(--muted)}
+a.dchip:hover{border-color:var(--accent);text-decoration:none}
+a.dchip.top{background:var(--accent);border-color:var(--accent);color:#fff}
+a.dchip.top small{color:#fff;opacity:.85}
+a.dchip.bad{color:var(--r4tx);background:var(--r4bg);border-color:transparent}
+.hint a.dchip{font-size:13px;margin:0 2px}
+.rgrp{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;margin-right:6px}
+.rk{font-size:12.5px;color:var(--muted)}
+.rk.top{color:var(--accent);font-weight:700}
+.arr{color:var(--muted);font-size:13px}
+.lchip{display:inline-flex;align-items:center;gap:4px;margin-right:6px}
+.lchip .pill{margin-top:0}
+.lchip .rk{min-width:1.2em;text-align:right;font-variant-numeric:tabular-nums}
+#pickArea details.calc>.chips-in{margin-top:8px}
+
+/* 全年請假分布 */
+.ybar{display:flex;align-items:stretch;gap:4px;margin:4px 0 10px;overflow-x:auto}
+.ynav{padding:2px 8px;font-size:13px;white-space:nowrap}
+.ym{flex:1;min-width:42px;display:flex;flex-direction:column;align-items:center;text-decoration:none;
+  border:1px solid var(--line);border-radius:8px;padding:3px 0;background:var(--card);color:var(--muted);font-size:12px;line-height:1.35}
+.ym b{font-size:16px;color:var(--r4tx)}
+.ym.none b{color:var(--muted);font-weight:400}
+.ym:hover{border-color:var(--accent)}
+.ym.cur{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);color:var(--accent);font-weight:700}
+.ptag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--accent);border-radius:4px;padding:0 4px;margin-left:3px}
+
+/* 本月上班日一覽 */
+.pgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.pc{display:block;border:1px solid var(--line);border-radius:9px;padding:4px 7px;min-height:58px;
+  font-size:12px;line-height:1.45;color:var(--ink);text-decoration:none;background:var(--card);transition:box-shadow .12s}
+.pc.b0{background:var(--r0bg);border-color:transparent} .pc.b1{background:var(--r1bg);border-color:transparent}
+.pc.b3{background:var(--r3bg);border-color:transparent} .pc.b4{background:var(--r4bg);border-color:transparent}
+a.pc:hover{box-shadow:0 0 0 2px var(--accent-soft)}
+.pc .dn{font-weight:700;font-size:14px;margin-right:4px}
+.pc .pill{margin-top:0;font-size:11.5px}
+.pc .pev{display:block;font-size:11.5px;color:var(--ink);opacity:.8}
+.pc.off{background:transparent;border-style:dashed;color:var(--muted)}
+.pc.off .pev{color:var(--muted)}
+.pc.dim{visibility:hidden}
+.pc.hl{outline:3px solid var(--accent);outline-offset:-1px}
+.pc.vt{background-image:repeating-linear-gradient(135deg,transparent 0 6px,rgba(161,36,26,.22) 6px 8px)}
+
+/* 依要做的事挑日：卡片 */
+/* 四件事並排；月份寫在標題，卡片內日期只寫日 */
+.taskgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:1100px){.taskgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tcard .dm{display:none}
+.h-month{color:var(--accent)}
+.tcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--sunk);transition:border-color .12s}
+.tcard:hover{border-color:var(--accent)}
+.t-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.t-name{font-size:16.5px}
+.lv{font-size:12.5px;font-weight:700;border-radius:6px;padding:0 8px;white-space:nowrap}
+.lv-L3{background:var(--accent);color:#fff}
+.lv-L2{background:var(--accent-soft);color:var(--accent)}
+.lv-L1{background:var(--r2bg);color:var(--r2tx);border:1px solid var(--line)}
+.t-sub{margin:2px 0 8px}
+.t-row{display:flex;flex-direction:column;gap:3px;margin:8px 0;font-size:14.5px}
+.t-k{font-size:12.5px;color:var(--muted)}
+.t-k.neg{color:var(--r4tx)}
+.t-veto{font-size:13px;color:var(--muted);margin:8px 0 4px}
+.t-veto summary{cursor:pointer}
+.t-veto summary:hover{color:var(--accent)}
+.t-vlist{display:flex;flex-direction:column;gap:4px;margin-top:6px;color:var(--ink)}
+.t-foot{margin-top:8px;padding-top:6px;border-top:1px dashed var(--line)}
+@media (max-width:560px){
+  .taskgrid{grid-template-columns:minmax(0,1fr)}
+  .pc{min-height:48px;padding:3px 4px}
+  .pc .pev{font-size:10.5px}
+}
